@@ -1,0 +1,28 @@
+{
+    "source_dirs": [
+        "/Volumes/Scans/Bilder",
+        "/Volumes/Scans/Inbox"
+    ],
+    "target_dir": "~/Desktop",
+    "ocr": {
+        "languages": "deu+eng",
+        "deskew": true,
+        "rotate_pages": true,
+        "skip_text": true
+    },
+    "openai": {
+        "api_key_env": "OPENAI_API_READONLY_KEY",
+        "model": "gpt-6-luna",
+        "max_input_chars": 6000,
+        "store": false
+    },
+    "processing": {
+        "delete_source": true,
+        "minimum_file_age_seconds": 30,
+        "interval_seconds": 60
+    },
+    "logging": {
+        "level": "INFO",
+        "directory": "~/Library/Logs/KlaeffScan"
+    }
+}
