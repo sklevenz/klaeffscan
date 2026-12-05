@@ -1,5 +1,10 @@
 # KlaeffScan
 
+[![CI](https://github.com/sklevenz/klaeffscan/actions/workflows/ci.yml/badge.svg)](https://github.com/sklevenz/klaeffscan/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.15-blue)
+![Platform](https://img.shields.io/badge/Platform-macOS-lightgrey)
+![Version](https://img.shields.io/badge/Version-0.1.0-blue)
+
 Intelligent document scanning, OCR and AI-powered file naming.
 
 (c) 2026 by KLÄFF Soft
