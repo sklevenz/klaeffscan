@@ -11,6 +11,140 @@ Intelligent document scanning, OCR and AI-powered file naming.
 
 Version 0.1.0
 
+## Quick Reference
+
+### Project Directory
+
+    cd ~/dev/github.com/sklevenz/klaeffscan
+
+### Manual Execution
+
+Process all available scans immediately:
+
+    .venv/bin/python klaeffscan.py
+
+List available scans without processing or deleting files:
+
+    .venv/bin/python klaeffscan.py --dry-run
+
+### Service Management
+
+Check the current service status:
+
+    launchctl print gui/$(id -u)/com.klaeffsoft.klaeffscan
+
+Trigger an immediate execution:
+
+    launchctl kickstart gui/$(id -u)/com.klaeffsoft.klaeffscan
+
+Stop automatic processing:
+
+    launchctl bootout gui/$(id -u)/com.klaeffsoft.klaeffscan
+
+Start automatic processing:
+
+    launchctl bootstrap gui/$(id -u) \
+      ~/Library/LaunchAgents/com.klaeffsoft.klaeffscan.plist
+
+Restart the service after modifying the launch agent:
+
+    launchctl bootout gui/$(id -u)/com.klaeffsoft.klaeffscan
+
+    cp launchd/com.klaeffsoft.klaeffscan.plist \
+      ~/Library/LaunchAgents/
+
+    launchctl bootstrap gui/$(id -u) \
+      ~/Library/LaunchAgents/com.klaeffsoft.klaeffscan.plist
+
+### Logging
+
+Watch the application log in real time:
+
+    tail -f ~/Library/Logs/KlaeffScan/klaeffscan.log
+
+Show the last 50 log entries:
+
+    tail -n 50 ~/Library/Logs/KlaeffScan/klaeffscan.log
+
+Show application errors:
+
+    grep ERROR ~/Library/Logs/KlaeffScan/klaeffscan.log
+
+Show launchd errors:
+
+    cat ~/Library/Logs/KlaeffScan/launchd-error.log
+
+Open the log directory in Finder:
+
+    open ~/Library/Logs/KlaeffScan
+
+### Configuration
+
+Edit the application configuration:
+
+    nano config.json
+
+Validate the configuration:
+
+    .venv/bin/python -m json.tool config.json
+
+Configuration changes take effect on the next execution.
+
+### Scanner and Network Share
+
+Check available scans:
+
+    tree /Volumes/Scans/
+
+Open the scanner directories in Finder:
+
+    open /Volumes/Scans/Inbox
+    open /Volumes/Scans/Bilder
+
+### Diagnostics
+
+Check the Python environment:
+
+    .venv/bin/python --version
+
+Check Python dependencies:
+
+    .venv/bin/python -m pip check
+
+Check OCRmyPDF:
+
+    ocrmypdf --version
+
+Check installed OCR languages:
+
+    tesseract --list-langs
+
+Verify OpenAI Keychain access without displaying the key:
+
+    security find-generic-password \
+      -a "$USER" \
+      -s "KlaeffScan.OpenAI" \
+      -w >/dev/null && echo "API key found"
+
+### Update
+
+Pull the latest version from GitHub:
+
+    git pull
+
+Update Python dependencies:
+
+    .venv/bin/python -m pip install -r requirements.txt
+
+Validate Python syntax:
+
+    .venv/bin/python -m py_compile klaeffscan.py
+
+Python source and configuration changes do not normally
+require a service restart. KlaeffScan starts a new Python
+process on each scheduled execution.
+
+
 ## Overview
 
 KlaeffScan processes scanned documents and images from
