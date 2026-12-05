@@ -31,30 +31,30 @@ List available scans without processing or deleting files:
 
 Check the current service status:
 
-    launchctl print gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl print gui/$(id -u)/com.klaeff.klaeffscan
 
 Trigger an immediate execution:
 
-    launchctl kickstart gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl kickstart gui/$(id -u)/com.klaeff.klaeffscan
 
 Stop automatic processing:
 
-    launchctl bootout gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl bootout gui/$(id -u)/com.klaeff.klaeffscan
 
 Start automatic processing:
 
     launchctl bootstrap gui/$(id -u) \
-      ~/Library/LaunchAgents/com.klaeffsoft.klaeffscan.plist
+      ~/Library/LaunchAgents/com.klaeff.klaeffscan.plist
 
 Restart the service after modifying the launch agent:
 
-    launchctl bootout gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl bootout gui/$(id -u)/com.klaeff.klaeffscan
 
-    cp launchd/com.klaeffsoft.klaeffscan.plist \
+    cp launchd/com.klaeff.klaeffscan.plist \
       ~/Library/LaunchAgents/
 
     launchctl bootstrap gui/$(id -u) \
-      ~/Library/LaunchAgents/com.klaeffsoft.klaeffscan.plist
+      ~/Library/LaunchAgents/com.klaeff.klaeffscan.plist
 
 ### Logging
 
@@ -226,7 +226,7 @@ List available files without processing them:
 
 The launchd configuration is located in:
 
-    launchd/com.klaeffsoft.klaeffscan.plist
+    launchd/com.klaeff.klaeffscan.plist
 
 Adjust all absolute paths in the plist to match the
 local installation before copying it.
@@ -235,11 +235,11 @@ Install the launch agent:
 
     mkdir -p ~/Library/LaunchAgents
     mkdir -p ~/Library/Logs/KlaeffScan
-    cp launchd/com.klaeffsoft.klaeffscan.plist \
+    cp launchd/com.klaeff.klaeffscan.plist \
       ~/Library/LaunchAgents/
 
     launchctl bootstrap gui/$(id -u) \
-      ~/Library/LaunchAgents/com.klaeffsoft.klaeffscan.plist
+      ~/Library/LaunchAgents/com.klaeff.klaeffscan.plist
 
 KlaeffScan runs every 60 seconds while the user is logged in.
 
@@ -247,15 +247,15 @@ KlaeffScan runs every 60 seconds while the user is logged in.
 
 Check service status:
 
-    launchctl print gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl print gui/$(id -u)/com.klaeff.klaeffscan
 
 Run immediately:
 
-    launchctl kickstart gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl kickstart gui/$(id -u)/com.klaeff.klaeffscan
 
 Stop automatic execution:
 
-    launchctl bootout gui/$(id -u)/com.klaeffsoft.klaeffscan
+    launchctl bootout gui/$(id -u)/com.klaeff.klaeffscan
 
 ## Logging
 
