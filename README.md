@@ -9,7 +9,7 @@ Intelligent document scanning, OCR and AI-powered file naming.
 
 (c) 2026 by KLÄFF Soft
 
-Version 0.1.0
+Version 0.2.0
 
 ## Quick Reference
 
