@@ -169,6 +169,8 @@ def sanitize_filename(name):
     if name.lower().endswith(".pdf"):
         name = name[:-4]
 
+    # Remove a leading date even if the AI ignores the naming rules.
+    name = re.sub(r"^\d{4}([./-])\d{2}\1\d{2}(?:\s+|$)", "", name)
     name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', " ", name)
     name = re.sub(r"\s+", " ", name)
     name = name.strip(" .")
@@ -221,11 +223,11 @@ def generate_filename(text, config):
 You generate concise German filenames for scanned documents.
 
 Preferred format:
-YYYY.MM.DD Sender DocumentType Subject.pdf
+Sender DocumentType Subject.pdf
 
 Rules:
-- Use the document date, not the scanning date.
-- Omit the date if it cannot be identified reliably.
+- Never prefix the filename with a date or timestamp.
+- Include a year or date in the subject only if essential to its meaning.
 - Never invent missing information.
 - Use German document types.
 - Include the sender and a meaningful subject when identifiable.
@@ -281,15 +283,22 @@ def process_file(source, target_dir, config):
                 config["openai"]["max_input_chars"]
             )
 
-            if not text:
-                raise RuntimeError("No readable text found in PDF")
-
-            filename = generate_filename(text, config)
+            if not text.strip():
+                logger.warning("[UNKNOWN] No readable text in %s", source.name)
+                output = local_source
+                filename = (
+                    source.name if source.name.startswith("Unknown - ")
+                    else f"Unknown - {source.name}"
+                )
+            else:
+                filename = generate_filename(text, config)
 
         # Verify that the scanner has not modified the source.
         if file_signature(source) != original_signature:
             raise RuntimeError("Source changed during processing")
 
+        # Preserve the source modification time on the published file.
+        os.utime(output, ns=(output.stat().st_atime_ns, original_signature[2]))
         destination = publish_file(output, target_dir, filename)
 
         # Delete the source only after successful publication.

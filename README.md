@@ -152,7 +152,11 @@ a network share on macOS.
 
 Images are moved directly to the desktop.
 PDF documents are processed locally using OCRmyPDF.
-OpenAI generates meaningful German document filenames.
+OpenAI generates meaningful German document filenames without a leading date.
+PDFs without readable text after successful OCR keep their original content
+and filename, prefixed with `Unknown - `. The source modification time is
+preserved. Filesystem creation time is not guaranteed to be preserved, and
+neither filesystem timestamp necessarily represents the document date.
 
 ## Workflow
 
@@ -161,7 +165,8 @@ OpenAI generates meaningful German document filenames.
 3. KlaeffScan discovers new files.
 4. Images are copied unchanged to the desktop.
 5. PDF documents are converted into searchable PDFs.
-6. OpenAI generates descriptive PDF filenames.
+6. OpenAI generates descriptive PDF filenames for documents with readable text.
+   PDFs without readable text are labeled `Unknown - ` without an AI request.
 7. Completed files are saved to the desktop.
 8. Source files are deleted after successful processing.
 
